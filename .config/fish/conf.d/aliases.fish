@@ -22,8 +22,12 @@ alias cds='cd $HOME/dot/.config/claude/skills/'
 alias blog='tmuxinator blog'
 
 # shortened
+alias o='xdg-open'
 alias ag='claude' # AGent
+alias agr='claude --resume'
 alias todo='v -c "lua require[[notes]].daily()"' # open today's daily note
+alias make='v $HOME/notes/2026/20260925-084748.md'
+alias code='v $HOME/notes/2026/20261012-170901.md'
 alias com='v $HOME/notes/2026/20260726-182412.md'
 alias cl='cal -3'
 alias cly='cal -y'
@@ -42,6 +46,7 @@ alias skip="tail -n+2"
 
 # programming
 alias cbr='cargo test && cargo build --release && cargo clippy'
+alias cb='cargo build && cargo test'
 alias crr='cargo run --release'
 alias vt='v Cargo.toml'
 alias eba=". env/bin/activate.fish"
@@ -63,3 +68,7 @@ alias gc='biotools gc-content'
 alias pw='biotools pairwise-semiglobal --try-rc'
 alias pwl='biotools pairwise-local --try-rc'
 alias pwg='biotools pairwise-global --try-rc'
+
+# Add color highlighting to man pagers
+set -x GROFF_NO_SGR 1  # Prevent groff from emitting SGR escape codes
+set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
