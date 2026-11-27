@@ -24,6 +24,12 @@ font pango:Victor Mono Nerd Font 16
 # https://wiki.archlinux.org/index.php/XDG_Autostart
 exec --no-startup-id dex --autostart --environment i3
 
+# Started here rather than in .xinitrc so they inherit the session D-Bus that
+# dbus-run-session creates; started before it, they get a private bus that
+# GTK/Qt clients and notify-send cannot reach.
+exec --no-startup-id /usr/bin/fcitx
+exec --no-startup-id /usr/bin/dunst
+
 # variable refresh rate for g-sync compatible monitor
 exec --no-startup-id picom --vsync --no-fading-openclose
 
