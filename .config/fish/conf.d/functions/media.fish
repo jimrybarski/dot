@@ -33,7 +33,7 @@ function _yt_clean_url
 end
 
 function vid
-    "$HOME/.local/ytdlenv/bin/yt-dlp" --no-cookies --impersonate chrome --embed-thumbnail -o "$HOME/%(title)s.%(ext)s" (_yt_clean_url $argv)
+    "$HOME/.local/ytdlenv/bin/yt-dlp" --no-cookies --impersonate chrome -o "$HOME/%(title)s.%(ext)s" (_yt_clean_url $argv)
 end
 
 function mp3
